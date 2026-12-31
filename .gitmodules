@@ -1,0 +1,6 @@
+[submodule "zx_ula/ula"]
+	path = zx_ula/ula
+	url = https://github.com/higgyone/ULA.git
+[submodule "zx_ula/t80"]
+	path = zx_ula/t80
+	url = https://github.com/mist-devel/T80.git

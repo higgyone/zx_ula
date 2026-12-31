@@ -1,0 +1,38 @@
+# Vivado generated directories (zx_ula.xpr and zx_ula.srcs/ ARE tracked)
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+.Xil/
+hd_visual/
+
+# Vivado logs and build output
+*.jou
+*.log
+*.str
+*.backup.*
+*.bit
+*.ltx
+*.dcp
+*.mcs
+*.prm
+
+# Simulation output (xsim, GHDL)
+xsim.dir/
+*.wdb
+*.pb
+*.cf
+*.ghw
+e~*
+*.o
+*.ppm
+
+# Editor / OS noise
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
