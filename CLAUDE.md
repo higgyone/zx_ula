@@ -60,7 +60,14 @@ against the Z80 datasheet.
 - 2026-12-31: Stage 0 set up: submodules, `create_project.tcl`, `sim.sh`. In
   GHDL, `ula_tb` passes from the submodule (FPGA package) and T80pa ran a short
   program. Not yet run in Vivado.
-- 2027-01-01: Stage 0 merged. Next: (1) run `create_project.tcl` in Vivado, build
-  `arty_top`, commit `zx_ula.xpr` and `zx_ula.srcs/sources_1/ip/`; (2) Ryan writes
-  the `ula_core` entity in the ULA repo (`zx_ula/notes/ula_core_brief.md`), and it
-  is reviewed before any wiring.
+- 2027-01-01: Stage 0 done in Vivado 2025.2. `create_project.tcl` needed a fix
+  (`create_project` refuses to run while `zx_ula.srcs` exists), then `arty_top`
+  built to a bitstream. Routed timing is the same as the ULA repo's own build:
+  hold met, the 13 documented ripple setup artefacts (WNS -20.955, TNS -222.586),
+  0 loops. Not programmed on the board from this project, and `ula_tb` not yet run
+  in this project's xsim.
+- Known, in the ULA repo's build too: Vivado says `cpu_clk` "has only disabled
+  paths from master clock clk_7" (Timing 38-250, TIMING-36), so paths timed
+  against `cpu_clk` can't be trusted. Look at it before Stage 2 relies on them.
+- Next: Ryan writes the `ula_core` entity in the ULA repo
+  (`zx_ula/notes/ula_core_brief.md`), and it is reviewed before any wiring.

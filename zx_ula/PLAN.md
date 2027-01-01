@@ -38,8 +38,8 @@ depends on it.
 
 ## Stage 0 — set up the repo (half a day)
 
-**Status (2026-12-31):** files are in place (see `README.md`). Left to do: run
-`create_project.tcl` in Vivado, build `arty_top`, commit `zx_ula.xpr`.
+**Status (2027-01-01): done.** `create_project.tcl` makes the project in Vivado
+2025.2 and `arty_top` builds with the same routed timing as in the ULA repo.
 
 **What:**
 - Add the ULA repo as a git submodule (e.g. `ula/`).

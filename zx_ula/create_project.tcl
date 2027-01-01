@@ -17,7 +17,17 @@ if {![file exists $ula/sources_1/new/ULA.vhd] || ![file exists $t80/T80pa.vhd]} 
     error "Submodules are empty. Run: git submodule update --init"
 }
 
-create_project zx_ula $root -part xc7a35ticsg324-1L
+# create_project refuses to run while zx_ula.srcs exists, and -force could delete
+# it. So move it aside, create the project, and put it back (also on an error).
+set aside $root/zx_ula.srcs.aside
+if {[file exists $aside]} {
+    error "$aside is left over from a failed run: rename it back to zx_ula.srcs first."
+}
+file rename $srcs $aside
+set failed [catch {create_project zx_ula $root -part xc7a35ticsg324-1L} msg]
+if {[file exists $srcs]} { file delete -force $srcs }
+file rename $aside $srcs
+if {$failed} { error $msg }
 set_property target_language VHDL [current_project]
 set_property simulator_language VHDL [current_project]
 
