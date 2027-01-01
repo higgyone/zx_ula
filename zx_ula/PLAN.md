@@ -38,6 +38,9 @@ depends on it.
 
 ## Stage 0 — set up the repo (half a day)
 
+**Status (2026-12-31):** files are in place (see `README.md`). Left to do: run
+`create_project.tcl` in Vivado, build `arty_top`, commit `zx_ula.xpr`.
+
 **What:**
 - Add the ULA repo as a git submodule (e.g. `ula/`).
 - A new Vivado project for zx_ula that adds the ULA's
@@ -65,7 +68,7 @@ later step fails in confusing ways.
 ```
  100 MHz ──► MMCM ──► clk_14 ──────────────────────────────┐
                                                            │
-                     ┌─────────── ula_fpga ───────────┐    │
+                     ┌─────────── ula_core ───────────┐    │
                      │  ula (unchanged logic)         │◄───┘
   test "CPU" ──────► │  + digital RGB, BRIGHT, syncs  │
   (Stage 1.5)        │  + split pads (in/out/oe)      │
@@ -100,7 +103,9 @@ the whole video path stays in one clock domain.
 tearing because 50 ≠ 60). The A7-35T has room for it (~225 KB of block RAM).
 Find out early with milestone 1.3a.
 
-### 1.1 — an FPGA-facing ULA (`ula_fpga`) — *in the ULA repo*
+### 1.1 — an FPGA-facing ULA (`ula_core`) — *in the ULA repo*
+
+Step-by-step brief: [`notes/ula_core_brief.md`](notes/ula_core_brief.md).
 
 The `ula` entity models the **40 pins of the real chip**: `'Z'`, `'H'`,
 open collector, analogue millivolts. That is right for `ula_tb` and wrong
@@ -128,7 +133,8 @@ zx_ula instantiates `ula_core` directly. (Name the inner entity what you
 like; the point is *one* logic block, *two* faces.)
 
 **Checks:**
-- `ula_tb` passes, unchanged, with both packages. This is the proof the split
+- `ula_tb` passes with both packages, with only its external-name paths updated
+  (the nets it reads move down into `ula_core`). This is the proof the split
   didn't change behaviour.
 - A small addition to `ula_tb`: the new digital `red/green/blue/bright` ports
   equal the internal nets it already reads through external names. Once that
@@ -315,6 +321,11 @@ the real chip. The alternative (clocking the core directly from `cpuclk`
 through a BUFG) is closer to the hardware but makes `cpuclk` a real clock,
 adds clock-domain crossings to the RAMs and is harder to time. Revisit only if
 the checks below fail.
+
+**Imported:** mist-devel/T80, as the submodule `t80/`, with a third wrapper,
+`T80pa`, in the project: one clock and separate enables for the two halves of a
+T-state, which is exactly the clocking recommended above. `T80se` moves its
+strobes only once per T-state, and `T80a` needs `cpuclk` as a real clock.
 
 **Decision for you:** which T80 variant. Settle it with milestone 2.2's
 timing comparison, not by preference.

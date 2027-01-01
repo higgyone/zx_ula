@@ -1,0 +1,13 @@
+# Runs VSG (VHDL formatter) on the staged .vhd files at every commit.
+# Per-PC setup: install the pre-commit driver (see the header of the same file
+# in the ULA repo), then run `pre-commit install` in this repo.
+#
+# If the hook reformats a file, the commit stops: `git add` it and commit again.
+# Files inside the submodules (zx_ula/ula, zx_ula/t80) are never touched.
+
+repos:
+  - repo: https://github.com/jeremiah-c-leary/vhdl-style-guide
+    rev: 3.35.0
+    hooks:
+      - id: vsg
+        args: [-c, vsg_config.yaml, --fix]

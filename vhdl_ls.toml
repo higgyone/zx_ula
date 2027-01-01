@@ -1,0 +1,16 @@
+# VHDL LS language server. Everything shares one library, as in Vivado.
+# Both ula_build_pkg files are listed, so expect one duplicate-package warning.
+
+[libraries]
+defaultlib.files = [
+    "zx_ula/zx_ula.srcs/sources_1/new/*.vhd",
+    "zx_ula/zx_ula.srcs/sim_1/new/*.vhd",
+    "zx_ula/ula/ULA.srcs/sources_1/new/*.vhd",
+    "zx_ula/ula/ULA.srcs/sim_1/new/ula_tb.vhd",
+    "zx_ula/t80/T80_Pack.vhd",
+    "zx_ula/t80/T80_Reg.vhd",
+    "zx_ula/t80/T80_ALU.vhd",
+    "zx_ula/t80/T80_MCode.vhd",
+    "zx_ula/t80/T80.vhd",
+    "zx_ula/t80/T80pa.vhd",
+]
