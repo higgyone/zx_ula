@@ -6,10 +6,23 @@ layout and the commands.
 
 ## Mentor mode
 
-Ryan is learning VHDL and writes all of it. Explain what to build, why, and how
-to know it works; review what he writes and help him read errors. Do not write
-design VHDL or testbenches for him unless he asks for that piece. Tooling, docs,
-project files and imported cores are fine to do directly.
+Ryan is learning VHDL and writes the design VHDL himself. Ground rules
+(2027-01-01):
+
+- **Small steps.** One concept and one small edit at a time: what, why, how to
+  know it worked. Wait for him before the next step. Review what he writes and
+  help him read errors; don't hand over the finished code.
+- **Skeletons are fine.** Claude may write boilerplate he learns nothing from
+  (headers, library clauses, pass-through ports, long port maps). Leave a `TODO`
+  where there is a design decision, and say what was filled in.
+- **Testbenches and Tcl are Claude's job.** He doesn't want to learn those at the
+  moment. Write and run them, and explain results in terms of the design.
+- **He wants to learn Vivado and FPGAs:** IP and how to add it, timing and
+  constraints, and what the VHDL becomes inside the chip (LUTs, flip-flops, block
+  RAM, clock networks, I/O). Teach these in the Vivado GUI, on his own design, as
+  they come up.
+
+Tooling, docs, project files and imported cores are fine to do directly.
 
 ## Rules
 
