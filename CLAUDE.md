@@ -25,11 +25,28 @@ project files and imported cores are fine to do directly.
   needs synthesis with `flatten_hierarchy none`.
 - VSG formats the VHDL (`vsg_config.yaml`, pre-commit hook). Don't hand-align.
 
-## Vivado and GHDL
+## Where the work happens
 
-There is no Vivado in a cloud session or on Ryan's second PC, so anything about
-synthesis, timing or the board has to be run by Ryan. GHDL must be 6.0.0: older
-versions can't compile `ula_tb`.
+Since 2027-01-01 Ryan mainly works locally on the Vivado PC (Windows), with
+Claude running there too. GitHub keeps the other PC in step, so commit and push
+finished work.
+
+- **Vivado 2025.2** is in `C:\AMDDesignTools\2025.2\Vivado\bin`, not on PATH. On
+  this PC Claude can run it from the command line (`vivado -mode batch -source
+  ...`, `xvhdl` / `xelab` / `xsim`) and read the logs and timing reports itself.
+  Check first that the project isn't open in the GUI. Ask before programming the
+  board.
+- **GHDL** must be 6.0.0: older versions can't compile `ula_tb`. The Vivado PC had
+  no GHDL when last noted; without it, use xsim. GHDL catches type and range
+  errors that xsim lets through, so run `zx_ula/sim.sh` wherever it is installed.
+- On a machine without Vivado (a cloud session, or the other PC), synthesis,
+  timing and board steps can't be checked. Say so.
+
+## Working with Ryan
+
+- Chris Smith's book, *The ZX Spectrum ULA*, is the authority on ULA timing and
+  logic. Don't derive values that contradict it; if something disagrees, ask.
+- Ryan sometimes dictates, so an odd word may be a speech-to-text slip.
 
 ## The Z80 core
 
@@ -43,3 +60,7 @@ against the Z80 datasheet.
 - 2026-12-31: Stage 0 set up: submodules, `create_project.tcl`, `sim.sh`. In
   GHDL, `ula_tb` passes from the submodule (FPGA package) and T80pa ran a short
   program. Not yet run in Vivado.
+- 2027-01-01: Stage 0 merged. Next: (1) run `create_project.tcl` in Vivado, build
+  `arty_top`, commit `zx_ula.xpr` and `zx_ula.srcs/sources_1/ip/`; (2) Ryan writes
+  the `ula_core` entity in the ULA repo (`zx_ula/notes/ula_core_brief.md`), and it
+  is reviewed before any wiring.
